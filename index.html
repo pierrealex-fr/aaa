@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>冶刚 Yě Gāng - L'acier né du feu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #E0E0E0;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        header {
+            padding: 12px 0;
+            border-bottom: 1px solid #8B3A3A;
+            position: sticky;
+            top: 0;
+            background-color: #0A0A0A;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .home-button {
+            background-color: #8B3A3A;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .home-button:hover {
+            background-color: #6B2A2A;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            min-width: 0;
+        }
+
+        .logo .chinese-char {
+            font-family: 'SimSun', 'Noto Sans SC', serif;
+        }
+
+        .logo .ye {
+            color: #E0E0E0;
+        }
+
+        .logo .gang {
+            color: #8B3A3A;
+        }
+
+        .logo .pinyin {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 12px;
+            color: #E0E0E0;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #8B3A3A;
+            font-family: 'Segoe UI', sans-serif;
+            margin-top: 2px;
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background-color: #1A1A1A;
+            color: #E0E0E0;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            border-radius: 6px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background-color: #8B3A3A;
+            border-color: #8B3A3A;
+            color: white;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background-color: #8B3A3A;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: #6B2A2A;
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(10, 10, 10, 0.98);
+            z-index: 200;
+            padding: 60px 20px 20px;
+            overflow-y: auto;
+        }
+
+        .mobile-nav-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .mobile-nav-content {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #E0E0E0;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            color: #E0E0E0;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            border: 1px solid #333;
+        }
+
+        .mobile-nav-links a:hover {
+            background-color: #8B3A3A;
+            border-color: #8B3A3A;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 10px 14px;
+            background-color: #1A1A1A;
+            border: 1px solid #333;
+            color: #E0E0E0;
+            width: 100%;
+            min-width: 180px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #8B3A3A;
+        }
+
+        .search-bar button {
+            padding: 10px 16px;
+            background-color: #8B3A3A;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-radius: 6px;
+            font-size: 16px;
+            min-width: 44px;
+        }
+
+        .search-bar button:hover {
+            background-color: #6B2A2A;
+        }
+
+        /* Categories */
+        .categories {
+            background-color: #111111;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            padding: 0 16px;
+            min-width: 100%;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            border: 1px solid #8B3A3A;
+            color: #E0E0E0;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: #8B3A3A;
+            border-color: #8B3A3A;
+        }
+
+        /* Grille produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 32px 0;
+        }
+
+        .product-card {
+            background-color: #111111;
+            border: 1px solid #222;
+            padding: 20px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            border-color: #8B3A3A;
+            box-shadow: 0 6px 12px rgba(139, 58, 58, 0.2);
+        }
+
+        .product-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: #8B3A3A;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+            justify-content: center;
+        }
+
+        .tag {
+            background-color: #1A1A1A;
+            padding: 4px 8px;
+            font-size: 10px;
+            border-radius: 10px;
+            color: #AAA;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 12px;
+            color: #8B3A3A;
+            text-decoration: none;
+            font-size: 13px;
+            text-align: center;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover {
+            color: #D4AF37;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Page produit */
+        .product-page {
+            display: none;
+            padding: 24px 0;
+        }
+
+        .product-page.active {
+            display: block;
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            background-color: #111111;
+            padding: 24px;
+            border: 1px solid #222;
+            border-radius: 8px;
+        }
+
+        .product-specs {
+            list-style: none;
+        }
+
+        .product-specs li {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+            font-size: 14px;
+        }
+
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .aliexpress-btn {
+            display: inline-block;
+            background-color: #8B3A3A;
+            color: white;
+            padding: 14px 24px;
+            text-decoration: none;
+            margin-top: 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            font-size: 15px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .aliexpress-btn:hover {
+            background-color: #6B2A2A;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #8B3A3A;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 6px;
+            padding: 8px 12px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: #D4AF37;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Accueil */
+        .home-page {
+            display: block;
+        }
+
+        .home-page.hidden {
+            display: none;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.pexels.com/photos/2044229/pexels-photo-2044229.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 32px 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span.ye {
+            color: #E0E0E0;
+        }
+
+        .hero h1 span.gang {
+            color: #8B3A3A;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-highlight {
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 24px;
+            text-align: center;
+            margin: 32px 0 16px;
+            color: #8B3A3A;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #AAA;
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Industry Sections */
+        .industry-section {
+            padding: 40px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .industry-card {
+            background-color: #111111;
+            border: 1px solid #222;
+            padding: 20px;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .industry-card:hover {
+            border-color: #8B3A3A;
+            transform: translateY(-3px);
+        }
+
+        .industry-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #8B3A3A;
+        }
+
+        .industry-card h3 {
+            color: #8B3A3A;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .industry-card p {
+            color: #AAA;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Category Pages */
+        .category-page {
+            display: none;
+            padding: 24px 0;
+        }
+
+        .category-page.active {
+            display: block;
+        }
+
+        .category-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.pexels.com/photos/2044229/pexels-photo-2044229.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .category-hero h2 {
+            font-size: 24px;
+            color: #D4AF37;
+            margin-bottom: 12px;
+        }
+
+        .category-hero p {
+            font-size: 14px;
+            color: #E0E0E0;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .category-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .used-by {
+            text-align: center;
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #1A1A1A;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .used-by h3 {
+            color: #8B3A3A;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .used-by p {
+            color: #AAA;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        .company-logos {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .company-logo {
+            background-color: #222;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            font-size: 14px;
+            font-weight: bold;
+            color: #E0E0E0;
+        }
+
+        footer {
+            background-color: #050505;
+            padding: 32px 0 16px;
+            border-top: 1px solid #8B3A3A;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .footer-logo .ye {
+            color: #E0E0E0;
+            font-family: 'SimSun', 'Noto Sans SC', serif;
+        }
+
+        .footer-logo .gang {
+            color: #8B3A3A;
+            font-family: 'SimSun', 'Noto Sans SC', serif;
+        }
+
+        .footer-tagline {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #8B3A3A;
+            margin-bottom: 16px;
+        }
+
+        .footer-contact {
+            color: #AAA;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .hashtag {
+            color: #8B3A3A;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 40px 0;
+            background-color: #111111;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .about-content h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #8B3A3A;
+        }
+
+        .about-content p {
+            line-height: 1.7;
+            margin-bottom: 16px;
+            color: #AAA;
+            font-size: 14px;
+        }
+
+        .about-highlight {
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        /* Mobile Specific Styles */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .header-left, .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .logo-area {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .home-button {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo .pinyin {
+                font-size: 11px;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .search-bar input {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .section-subtitle {
+                font-size: 13px;
+            }
+
+            .mobile-menu-btn {
+                display: inline-block;
+            }
+
+            .dropdown {
+                display: none;
+            }
+
+            .lang-selector {
+                order: 1;
+            }
+
+            .search-bar {
+                order: 2;
+                width: 100%;
+            }
+
+            .mobile-menu-btn {
+                order: 3;
+            }
+
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card h3 {
+                font-size: 16px;
+            }
+
+            .industry-card h3 {
+                font-size: 16px;
+            }
+
+            .hero {
+                min-height: 40vh;
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .categories-grid {
+                gap: 6px;
+                padding: 0 12px;
+            }
+
+            .category-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .industry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-products {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .product-card {
+                padding: 16px;
+            }
+
+            .product-icon {
+                font-size: 32px;
+            }
+
+            .product-card h3 {
+                font-size: 15px;
+            }
+
+            .view-btn {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            .tag {
+                font-size: 9px;
+                padding: 3px 6px;
+            }
+
+            .product-specs li {
+                font-size: 13px;
+            }
+
+            .aliexpress-btn {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .back-link {
+                font-size: 13px;
+                padding: 6px 10px;
+            }
+
+            .company-logos {
+                gap: 12px;
+            }
+
+            .company-logo {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .about-content h2 {
+                font-size: 20px;
+            }
+
+            .about-content p {
+                font-size: 13px;
+            }
+
+            .category-hero h2 {
+                font-size: 20px;
+            }
+
+            .category-hero p {
+                font-size: 13px;
+            }
+
+            .used-by h3 {
+                font-size: 16px;
+            }
+
+            .used-by p {
+                font-size: 13px;
+            }
+
+            .industry-card {
+                padding: 16px;
+            }
+
+            .industry-card h3 {
+                font-size: 15px;
+            }
+
+            .industry-card p {
+                font-size: 13px;
+            }
+
+            .industry-icon {
+                font-size: 28px;
+            }
+        }
+
+        /* Touch feedback */
+        .product-card:active,
+        .category-btn:active,
+        .lang-btn:active,
+        .home-button:active,
+        .search-bar button:active,
+        .mobile-menu-btn:active,
+        .aliexpress-btn:active,
+        .back-link:active,
+        .view-btn:active {
+            transform: scale(0.98);
+            opacity: 0.8;
+        }
+
+        /* Prevent double tap zoom */
+        img, a, button, input, textarea, select {
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="header-left">
+            <div class="logo-area">
+                <button class="home-button" onclick="showHomePage()">🏠 <span id="homeBtnText">Accueil</span></button>
+                <div>
+                    <div class="logo">
+                        <span class="chinese-char ye">冶</span><span class="chinese-char gang">刚</span>
+                        <span class="pinyin">Yě Gāng</span>
+                    </div>
+                    <div class="logo-sub" id="tagline">L'ACIER NÉ DU FEU</div>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="lang-selector">
+                <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰ <span id="navText">Menu</span></button>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Rechercher un outil..." onkeyup="searchProducts()">
+                <button onclick="searchProducts()" id="searchBtn">🔍</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <button class="mobile-nav-close" onclick="toggleMobileMenu()">×</button>
+    <div class="mobile-nav-content">
+        <ul class="mobile-nav-links">
+            <li><a href="#" onclick="showHomePage(); toggleMobileMenu(); return false;" id="mobileNavHome">Accueil</a></li>
+            <li><a href="#" onclick="showCategoryPage('peinture'); toggleMobileMenu(); return false;" id="mobileNavPeinture">Peinture & Calligraphie</a></li>
+            <li><a href="#" onclick="showCategoryPage('mecanique'); toggleMobileMenu(); return false;" id="mobileNavMecanique">Mécanique & Construction Navale</a></li>
+            <li><a href="#" onclick="showCategoryPage('jardinage'); toggleMobileMenu(); return false;" id="mobileNavJardinage">Jardinage & Agriculture</a></li>
+            <li><a href="#" onclick="showCategoryPage('bois'); toggleMobileMenu(); return false;" id="mobileNavBois">Travail du Bois & Menuiserie</a></li>
+            <li><a href="#" onclick="showCategoryPage('electricien'); toggleMobileMenu(); return false;" id="mobileNavElectricien">Électricien & Aérospatial</a></li>
+            <li><a href="#" onclick="showAboutPage(); toggleMobileMenu(); return false;" id="mobileNavAbout">Notre Histoire</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="categories">
+    <div class="categories-grid">
+        <button class="category-btn active" data-cat="all" onclick="filterByCategory('all')" id="catAll">Tous</button>
+        <button class="category-btn" data-cat="peinture" onclick="filterByCategory('peinture')" id="catPeinture">🎨 Peinture</button>
+        <button class="category-btn" data-cat="mecanique" onclick="filterByCategory('mecanique')" id="catMecanique">🔧 Mécanique</button>
+        <button class="category-btn" data-cat="jardinage" onclick="filterByCategory('jardinage')" id="catJardinage">🌿 Jardinage</button>
+        <button class="category-btn" data-cat="bois" onclick="filterByCategory('bois')" id="catBois">🪵 Bois</button>
+        <button class="category-btn" data-cat="electricien" onclick="filterByCategory('electricien')" id="catElectricien">⚡ Électricien</button>
+    </div>
+</div>
+
+<!-- Page d'accueil -->
+<div id="homePage" class="home-page">
+    <section class="hero">
+        <div class="container hero-content">
+            <h1><span class="chinese-char ye">冶</span><span class="chinese-char gang">刚</span><br>YĚ GĀNG</h1>
+            <p>
+                <span class="hero-highlight" id="slogan">Né du feu. Bâti pour durer.</span>
+            </p>
+            <p id="heroText1">
+                Les caractères <span class="hero-highlight">冶刚</span> (Yě Gāng) incarnent l'essence de notre savoir-faire.
+                <span class="hero-highlight">冶</span> (Yě) signifie « fondre » ou « travailler le métal », un art que la Chine maîtrise depuis l'âge du bronze, il y a plus de 3 000 ans.
+                <span class="hero-highlight">刚</span> (Gāng) évoque la « solidité » et la « fermeté », qualités que nos ancêtres forgerons ont su transmettre à leurs créations.
+                Ensemble, ils symbolisent notre engagement : transformer le métal brut en outils d'une robustesse inégalée.
+            </p>
+            <p id="heroText2" style="margin-top: 16px; font-size: 15px;">
+                Aujourd'hui, <span class="hero-highlight">Yě Gāng perpétue cet héritage millénaire</span> pour équiper les industries chinoises 
+                les plus avancées : de l'aérospatial aux énergies renouvelables, en passant par la construction navale 
+                et l'automobile électrique.
+            </p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title" id="ourToolsTitle">Nos familles d'outils</h2>
+        <p class="section-subtitle" id="ourToolsSubtitle">Des outils inspirés par la tradition, conçus pour l'industrie moderne</p>
+        <div id="productsContainer" class="products-grid"></div>
+    </div>
+    
+    <!-- Sections par industrie -->
+    <section class="industry-section">
+        <div class="container">
+            <h2 class="section-title" id="industryTitle">Utilisés par les leaders de l'industrie chinoise</h2>
+            <p class="section-subtitle" id="industrySubtitle">Nos outils équipent les entreprises à la pointe de la technologie</p>
+            
+            <div class="industry-grid">
+                <div class="industry-card">
+                    <div class="industry-icon">✈️</div>
+                    <h3 id="aerospaceTitle">Aérospatial</h3>
+                    <p id="aerospaceText">Nos outils de précision équipent les chaînes de montage des avions COMAC C919 et des satellites CASC. La même exigence que pour les épées anciennes, mais pour des machines volant à 10 000 mètres.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">☀️</div>
+                    <h3 id="solarTitle">Énergie solaire</h3>
+                    <p id="solarText">Les panneaux solaires de Longi Solar et Jinko Solar, leaders mondiaux, sont assemblés avec des outils Yě Gāng. Une durabilité à toute épreuve, comme les lames anciennes exposées aux intempéries pendant des millénaires.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">⚓</div>
+                    <h3 id="navalTitle">Construction navale</h3>
+                    <p id="navalText">Les chantiers navals de CSSC (China State Shipbuilding Corporation) utilisent nos outils pour construire les plus grands porte-conteneurs du monde. Résistance à la corrosion garantie.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🏗️</div>
+                    <h3 id="infraTitle">Infrastructures</h3>
+                    <p id="infraText">Des ponts aux gratte-ciels, nos outils accompagnent les projets du China Communications Construction Company, présent dans plus de 100 pays.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🚗</div>
+                    <h3 id="autoTitle">Automobile</h3>
+                    <p id="autoText">BYD, Tesla Shanghai, NIO... Les usines chinoises de véhicules électriques font confiance à nos outils pour leur précision et leur longévité.</p>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🌾</div>
+                    <h3 id="agriTitle">Agriculture moderne</h3>
+                    <p id="agriText">Les machines agricoles de Lovol Heavy Industry, exportées dans le monde entier, sont entretenues avec nos outils robustes, héritiers des instruments traditionnels chinois.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section">
+        <div class="container about-content">
+            <h2 id="historyTitle">L'héritage de l'acier chinois</h2>
+            <p id="historyText1">
+                La Chine a été le premier pays au monde à maîtriser la trempe à haute température.
+                Dès <span class="about-highlight">500 av. J.-C.</span>, pendant la période des Printemps et Automnes, les forgerons chinois
+                utilisaient déjà des techniques de traitement thermique avancées pour donner à leurs lames une
+                <span class="about-highlight">dureté et une résistance à la corrosion exceptionnelles</span>.
+            </p>
+            <p id="historyText2">
+                Ces savoir-faire, perdus en Occident, ne seront redécouverts en Europe qu'au <span class="about-highlight">XIXe siècle</span>,
+                lorsque des archéologues ont analysé des épées chinoises vieilles de 2 000 ans toujours tranchantes.
+            </p>
+            <p id="historyText3">
+                Que vous soyez un <span class="about-highlight">artisan</span> soucieux de la qualité ou un <span class="about-highlight">professionnel</span> exigeant,
+                nos outils vous offriront la même <span class="about-highlight">fiabilité légendaire</span> que les lames qui ont traversé les millénaires.
+            </p>
+        </div>
+    </section>
+</div>
+
+<!-- Pages par catégorie -->
+<div id="categoryPages"></div>
+
+<!-- Pages produits -->
+<div id="productPages"></div>
+
+<footer>
+    <div class="footer-logo">
+        <span class="chinese-char ye">冶</span><span class="chinese-char gang">刚</span><br>
+        <span class="pinyin">Yě Gāng</span>
+    </div>
+    <div class="footer-tagline" id="footerTagline">L'ACIER NÉ DU FEU</div>
+    <div class="footer-contact" id="footerContact">📧 contact@yegang-tools.com</div>
+    <div class="hashtag" id="footerHashtag">#AcierNéDuFeu #HéritageChinois #OutilsPourLIndustrie</div>
+</footer>
+
+<script>
+    // ===== TRANSLATIONS =====
+    const translations = {
+        fr: {
+            homeBtnText: "Accueil",
+            tagline: "L'ACIER NÉ DU FEU",
+            navText: "Menu",
+            mobileNavHome: "Accueil",
+            mobileNavPeinture: "Peinture & Calligraphie",
+            mobileNavMecanique: "Mécanique & Construction Navale",
+            mobileNavJardinage: "Jardinage & Agriculture",
+            mobileNavBois: "Travail du Bois & Menuiserie",
+            mobileNavElectricien: "Électricien & Aérospatial",
+            mobileNavAbout: "Notre Histoire",
+            searchPlaceholder: "Rechercher un outil...",
+            searchBtn: "🔍",
+            catAll: "Tous",
+            catPeinture: "🎨 Peinture",
+            catMecanique: "🔧 Mécanique",
+            catJardinage: "🌿 Jardinage",
+            catBois: "🪵 Bois",
+            catElectricien: "⚡ Électricien",
+            slogan: "Né du feu. Bâti pour durer.",
+            heroText1: 'Les caractères <span class="hero-highlight">冶刚</span> (Yě Gāng) incarnent l\'essence de notre savoir-faire. <span class="hero-highlight">冶</span> (Yě) signifie « fondre » ou « travailler le métal », un art que la Chine maîtrise depuis l\'âge du bronze, il y a plus de 3 000 ans. <span class="hero-highlight">刚</span> (Gāng) évoque la « solidité » et la « fermeté », qualités que nos ancêtres forgerons ont su transmettre à leurs créations. Ensemble, ils symbolisent notre engagement : transformer le métal brut en outils d\'une robustesse inégalée.',
+            heroText2: "Aujourd'hui, <span class=\"hero-highlight\">Yě Gāng perpétue cet héritage millénaire</span> pour équiper les industries chinoises les plus avancées : de l'aérospatial aux énergies renouvelables, en passant par la construction navale et l'automobile électrique.",
+            ourToolsTitle: "Nos familles d'outils",
+            ourToolsSubtitle: "Des outils inspirés par la tradition, conçus pour l'industrie moderne",
+            industryTitle: "Utilisés par les leaders de l'industrie chinoise",
+            industrySubtitle: "Nos outils équipent les entreprises à la pointe de la technologie",
+            aerospaceTitle: "Aérospatial",
+            aerospaceText: "Nos outils de précision équipent les chaînes de montage des avions COMAC C919 et des satellites CASC. La même exigence que pour les épées anciennes, mais pour des machines volant à 10 000 mètres.",
+            solarTitle: "Énergie solaire",
+            solarText: "Les panneaux solaires de Longi Solar et Jinko Solar, leaders mondiaux, sont assemblés avec des outils Yě Gāng. Une durabilité à toute épreuve, comme les lames anciennes exposées aux intempéries pendant des millénaires.",
+            navalTitle: "Construction navale",
+            navalText: "Les chantiers navals de CSSC (China State Shipbuilding Corporation) utilisent nos outils pour construire les plus grands porte-conteneurs du monde. Résistance à la corrosion garantie.",
+            infraTitle: "Infrastructures",
+            infraText: "Des ponts aux gratte-ciels, nos outils accompagnent les projets du China Communications Construction Company, présent dans plus de 100 pays.",
+            autoTitle: "Automobile",
+            autoText: "BYD, Tesla Shanghai, NIO... Les usines chinoises de véhicules électriques font confiance à nos outils pour leur précision et leur longévité.",
+            agriTitle: "Agriculture moderne",
+            agriText: "Les machines agricoles de Lovol Heavy Industry, exportées dans le monde entier, sont entretenues avec nos outils robustes, héritiers des instruments traditionnels chinois.",
+            historyTitle: "L'héritage de l'acier chinois",
+            historyText1: 'La Chine a été le premier pays au monde à maîtriser la trempe à haute température. Dès <span class="about-highlight">500 av. J.-C.</span>, pendant la période des Printemps et Automnes, les forgerons chinois utilisaient déjà des techniques de traitement thermique avancées pour donner à leurs lames une <span class="about-highlight">dureté et une résistance à la corrosion exceptionnelles</span>.',
+            historyText2: 'Ces savoir-faire, perdus en Occident, ne seront redécouverts en Europe qu\'au <span class="about-highlight">XIXe siècle</span>, lorsque des archéologues ont analysé des épées chinoises vieilles de 2 000 ans toujours tranchantes.',
+            historyText3: 'Que vous soyez un <span class="about-highlight">artisan</span> soucieux de la qualité ou un <span class="about-highlight">professionnel</span> exigeant, nos outils vous offriront la même <span class="about-highlight">fiabilité légendaire</span> que les lames qui ont traversé les millénaires.',
+            footerTagline: "L'ACIER NÉ DU FEU",
+            footerContact: "📧 contact@yegang-tools.com",
+            footerHashtag: "#AcierNéDuFeu #HéritageChinois #OutilsPourLIndustrie",
+            backLink: "← Retour à l'accueil",
+            viewDetails: "Voir détails →",
+            specsTitle: "Caractéristiques techniques",
+            usedBy: "Utilisé par :",
+            buyBtn: "🛒 Acheter sur AliExpress",
+            footerUsedBy: "Utilisé par les leaders de l'industrie",
+            footerUsedByDesc: "Nos outils de cette catégorie sont utilisés par les entreprises chinoises les plus innovantes dans leur domaine."
+        },
+        en: {
+            homeBtnText: "Home",
+            tagline: "STEEL BORN FROM FIRE",
+            navText: "Menu",
+            mobileNavHome: "Home",
+            mobileNavPeinture: "Painting & Calligraphy",
+            mobileNavMecanique: "Mechanics & Shipbuilding",
+            mobileNavJardinage: "Gardening & Agriculture",
+            mobileNavBois: "Woodworking & Carpentry",
+            mobileNavElectricien: "Electrical & Aerospace",
+            mobileNavAbout: "Our Story",
+            searchPlaceholder: "Search for a tool...",
+            searchBtn: "🔍",
+            catAll: "All",
+            catPeinture: "🎨 Painting",
+            catMecanique: "🔧 Mechanics",
+            catJardinage: "🌿 Gardening",
+            catBois: "🪵 Woodworking",
+            catElectricien: "⚡ Electrical",
+            slogan: "Forged in fire. Built to last.",
+            heroText1: 'The characters <span class="hero-highlight">冶刚</span> (Yě Gāng) embody the essence of our craftsmanship. <span class="hero-highlight">冶</span> (Yě) means \'to smelt\' or \'to work metal\', an art China has mastered since the Bronze Age, over 3,000 years ago. <span class="hero-highlight">刚</span> (Gāng) evokes \'solidity\' and \'firmness\', qualities that our ancestor blacksmiths knew how to pass on to their creations. Together, they symbolize our commitment: transforming raw metal into tools of unmatched robustness.',
+            heroText2: "Today, <span class=\"hero-highlight\">Yě Gāng perpetuates this millennia-old heritage</span> to equip China's most advanced industries: from aerospace to renewable energy, including shipbuilding and electric vehicles.",
+            ourToolsTitle: "Our Tool Families",
+            ourToolsSubtitle: "Tools inspired by tradition, designed for modern industry",
+            industryTitle: "Used by Chinese Industry Leaders",
+            industrySubtitle: "Our tools equip cutting-edge technology companies",
+            aerospaceTitle: "Aerospace",
+            aerospaceText: "Our precision tools equip the assembly lines of COMAC C919 aircraft and CASC satellites. The same exacting standards as ancient swords, but for machines flying at 10,000 meters.",
+            solarTitle: "Solar Energy",
+            solarText: "Solar panels from Longi Solar and Jinko Solar, global leaders, are assembled with Yě Gāng tools. Durability proven over time, like ancient blades exposed to the elements for millennia.",
+            navalTitle: "Shipbuilding",
+            navalText: "CSSC (China State Shipbuilding Corporation) shipyards use our tools to build the world's largest container ships. Corrosion resistance guaranteed.",
+            infraTitle: "Infrastructure",
+            infraText: "From bridges to skyscrapers, our tools support projects by China Communications Construction Company, present in over 100 countries.",
+            autoTitle: "Automotive",
+            autoText: "BYD, Tesla Shanghai, NIO... Chinese electric vehicle factories trust our tools for their precision and longevity.",
+            agriTitle: "Modern Agriculture",
+            agriText: "Agricultural machinery from Lovol Heavy Industry, exported worldwide, is maintained with our robust tools, heirs to traditional Chinese instruments.",
+            historyTitle: "The Heritage of Chinese Steel",
+            historyText1: 'China was the first country in the world to master high-temperature quenching. As early as <span class="about-highlight">500 B.C.</span>, during the Spring and Autumn Period, Chinese blacksmiths were already using advanced heat treatment techniques to give their blades <span class="about-highlight">exceptional hardness and corrosion resistance</span>.',
+            historyText2: 'This know-how, lost in the West, was only rediscovered in Europe in the <span class="about-highlight">19th century</span>, when archaeologists analyzed 2,000-year-old Chinese swords that were still sharp.',
+            historyText3: 'Whether you are a <span class="about-highlight">craftsman</span> concerned with quality or a <span class="about-highlight">demanding professional</span>, our tools will offer you the same <span class="about-highlight">legendary reliability</span> as the blades that have spanned millennia.',
+            footerTagline: "STEEL BORN FROM FIRE",
+            footerContact: "📧 contact@yegang-tools.com",
+            footerHashtag: "#SteelBornFromFire #ChineseHeritage #IndustryTools",
+            backLink: "← Back to Home",
+            viewDetails: "View details →",
+            specsTitle: "Technical Specifications",
+            usedBy: "Used by:",
+            buyBtn: "🛒 Buy on AliExpress",
+            footerUsedBy: "Used by Industry Leaders",
+            footerUsedByDesc: "Our tools in this category are used by China's most innovative companies in their field."
+        },
+        zh: {
+            homeBtnText: "首页",
+            tagline: "钢铁焠火而生",
+            navText: "菜单",
+            mobileNavHome: "首页",
+            mobileNavPeinture: "绘画与书法",
+            mobileNavMecanique: "机械与造船",
+            mobileNavJardinage: "园艺与农业",
+            mobileNavBois: "木工与家具",
+            mobileNavElectricien: "电工与航空",
+            mobileNavAbout: "我们的故事",
+            searchPlaceholder: "搜索工具...",
+            searchBtn: "🔍",
+            catAll: "全部",
+            catPeinture: "🎨 绘画",
+            catMecanique: "🔧 机械",
+            catJardinage: "🌿 园艺",
+            catBois: "🪵 木工",
+            catElectricien: "⚡ 电工",
+            slogan: "火中锻造，经久耐用",
+            heroText1: '"冶刚"（Yě Gāng）这两个字体现了我们工艺的精髓。"冶"（Yě）意指"冶炼"或"加工金属"，这是中国自青铜器时代起，超过3000年前就已掌握的艺术。"刚"（Gāng）象征着"坚固"和"坚硬"，这是我们祖先铁匠们传承至今的品质。两者结合，象征着我们的承诺：将原始金属锻造成无与伦比的坚固工具。',
+            heroText2: "今天，<span class=\"hero-highlight\">冶刚延续着这千年传承</span>，为中国最先进的行业提供装备：从航空航天到可再生能源，再到造船和电动汽车。",
+            ourToolsTitle: "我们的工具系列",
+            ourToolsSubtitle: "传统启发，现代工艺",
+            industryTitle: "中国工业领军企业的选择",
+            industrySubtitle: "我们的工具为科技前沿企业提供支持",
+            aerospaceTitle: "航空航天",
+            aerospaceText: "我们的精密工具应用于COMAC C919飞机和CASC卫星的组装生产线。与古代利剑一样的精益求精，只是为飞行在万米高空的机器而设计。",
+            solarTitle: "太阳能",
+            solarText: "全球领先的隆基绿能和晶科能源的太阳能电池板，都是使用冶刚工具组装而成。经受时间考验的耐用性，如同千年不锈的古代利剑。",
+            navalTitle: "造船",
+            navalText: "中国船舶集团（CSSC）的造船厂使用我们的工具建造世界上最大的集装箱船。防腐蚀性能有保障。",
+            infraTitle: "基础设施",
+            infraText: "从桥梁到摩天大楼，我们的工具支持中国交通建设集团在全球100多个国家的项目。",
+            autoTitle: "汽车",
+            autoText: "比亚迪、特斯拉上海、蔚来...中国电动汽车工厂信赖我们的工具，为其精度和耐用性。",
+            agriTitle: "现代农业",
+            agriText: "洛维尔重工的农业机械出口全球，使用我们坚固的工具进行维护，传承中国传统工具的精髓。",
+            historyTitle: "中国钢铁的传承",
+            historyText1: '中国是世界上第一个掌握高温淬火技术的国家。早在<span class="about-highlight">公元前500年</span>的春秋时期，中国铁匠就已经使用先进的热处理技术，使他们的刀剑具有<span class="about-highlight">非凡的硬度和防腐蚀能力</span>。',
+            historyText2: '这些技艺在西方失传，直到<span class="about-highlight">19世纪</span>才被欧洲重新发现，当时考古学家分析了2000多年前仍然锋利的中国古剑。',
+            historyText3: '无论您是注重品质的<span class="about-highlight">工匠</span>，还是严苛的<span class="about-highlight">专业人士</span>，我们的工具都能为您提供与千年古剑相同的<span class="about-highlight">传奇可靠性</span>。',
+            footerTagline: "钢铁焠火而生",
+            footerContact: "📧 contact@yegang-tools.com",
+            footerHashtag: "#钢铁焠火而生 #中国传承 #工业工具",
+            backLink: "← 返回首页",
+            viewDetails: "查看详情 →",
+            specsTitle: "技术规格",
+            usedBy: "使用企业：",
+            buyBtn: "🛒 在AliExpress购买",
+            footerUsedBy: "行业领军企业的选择",
+            footerUsedByDesc: "我们这一类别的工具被中国最具创新性的企业所使用。"
+        }
+    };
+
+    // Base de données des produits avec descriptions adaptées aux industries
+    const products = {
+        fr: [
+            {
+                id: 1,
+                name: "Pinceau à réserve Yě Gāng",
+                category: "peinture",
+                categoryName: "Peinture & Calligraphie",
+                icon: "🖌️",
+                tags: ["pinceau", "calligraphie", "précision", "réservoir", "tradition", "artisanat"],
+                specs: {
+                    "Poids": "280g",
+                    "Dimensions": "25 x 3 x 3 cm",
+                    "Matériaux": "Acier inoxydable 304, poils synthétiques haute densité",
+                    "Capacité": "Réservoir de 50ml",
+                    "Utilisation": "Peinture à l'huile, acrylique, calligraphie"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/123456789.html",
+                description: "Inspiré des pinceaux de calligraphie de la dynastie Tang (618-907), ce pinceau moderne allie la tradition millénaire à la praticité contemporaine. Utilisé par les artistes chinois pour la calligraphie traditionnelle et la peinture fine.",
+                industryRef: "Utilisé par les ateliers de calligraphie traditionnelle et les écoles d'art en Chine pour préserver l'art ancestral du pinceau."
+            },
+            {
+                id: 2,
+                name: "Rouleau à peinture professionnel",
+                category: "peinture",
+                categoryName: "Peinture & Calligraphie",
+                icon: "🎨",
+                tags: ["rouleau", "peinture", "ergonomique", "haute résistance", "mousse dense", "construction"],
+                specs: {
+                    "Poids": "320g",
+                    "Largeur": "250mm",
+                    "Diamètre": "45mm",
+                    "Matériaux": "Mousse haute densité, manche en plastique renforcé",
+                    "Capacité": "0,5L de peinture",
+                    "Longueur manche": "35cm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987654321.html",
+                description: "Utilisé dans les usines de peinture automobile en Chine, ce rouleau offre une application uniforme et durable, même pour les grands projets. La mousse haute densité résiste aux solvants agressifs.",
+                industryRef: "Approuvé par les entreprises de construction chinoises pour les projets de grande envergure, comme ceux du China State Construction Engineering Corporation."
+            },
+            {
+                id: 3,
+                name: "Jeu de clés mixtes Chrome-Vanadium",
+                category: "mecanique",
+                categoryName: "Mécanique & Construction Navale",
+                icon: "🔧",
+                tags: ["clés", "chrome-vanadium", "trempé", "jeu complet", "CSSC", "construction navale"],
+                specs: {
+                    "Matériau": "Acier Chrome-Vanadium",
+                    "Traitement": "Trempé et revenu",
+                    "Finition": "Nickelé brillant",
+                    "Tailles incluses": "8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 mm",
+                    "Nombre de pièces": "11",
+                    "Poids total": "1,8 kg",
+                    "Norme": "DIN 3113"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/456789123.html",
+                description: "Les mêmes outils que ceux utilisés dans les chantiers navals de CSSC pour construire les plus grands porte-conteneurs du monde. Résistance à la corrosion garantie, comme pour les épées anciennes exposées aux intempéries pendant 2200 ans.",
+                industryRef: "Utilisé par CSSC (China State Shipbuilding Corporation) - leader mondial de la construction navale, pour l'assemblage des plus grands navires commerciaux."
+            },
+            {
+                id: 4,
+                name: "Marteau de forgeron Yě Gāng",
+                category: "mecanique",
+                categoryName: "Mécanique & Construction Navale",
+                icon: "🔨",
+                tags: ["marteau", "forge", "impact", "équilibré", "acier forgé", "tradition"],
+                specs: {
+                    "Poids": "1200g",
+                    "Dimensions": "32 x 12 x 3 cm",
+                    "Matériau": "Acier forgé main",
+                    "Type": "À panne ronde et plate",
+                    "Manche": "Bois de frêne",
+                    "Norme": "ISO 286"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/789123456.html",
+                description: "Héritage direct des marteaux des forgerons anciens qui créaient des outils légendaires. Équilibré pour un impact maximal avec un minimum d'effort.",
+                industryRef: "Inspiré des techniques ancestrales utilisées pour forger les outils les plus résistants de l'histoire chinoise."
+            },
+            {
+                id: 5,
+                name: "Sécateur professionnel Yě Gāng",
+                category: "jardinage",
+                categoryName: "Jardinage & Agriculture Moderne",
+                icon: "✂️",
+                tags: ["sécateur", "acier inoxydable", "auto-nettoyant", "Lovol", "précision", "agriculture"],
+                specs: {
+                    "Matériau des lames": "Acier inoxydable japonais SK-5",
+                    "Type de coupe": "Bypass",
+                    "Longueur totale": "210 mm",
+                    "Longueur de la lame": "55 mm",
+                    "Poids": "220 g",
+                    "Matériau des poignées": "Aluminium forgé + TPR",
+                    "Capacité de coupe": "Diamètre 20 mm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/321654987.html",
+                description: "Lame auto-nettoyante inspirée des outils agricoles traditionnels chinois. Utilisé par les agriculteurs de Lovol Heavy Industry pour l'entretien de leurs machines agricoles. Coupe nette et durable, même après des années d'utilisation intensive.",
+                industryRef: "Utilisé par Lovol Heavy Industry - leader chinois de l'agriculture moderne, exporté dans plus de 120 pays."
+            },
+            {
+                id: 6,
+                name: "Couteau à greffer Yě Gāng",
+                category: "jardinage",
+                categoryName: "Jardinage & Agriculture Moderne",
+                icon: "🔪",
+                tags: ["greffe", "lame fine", "acier carbone", "précision", "agriculture", "pépinières"],
+                specs: {
+                    "Poids": "95g",
+                    "Dimensions": "15 x 2 x 1 cm",
+                    "Matériaux": "Acier au carbone, manche en bois de rose",
+                    "Type de lame": "Courbée pour greffage",
+                    "Traitement": "Trempé et affûté main",
+                    "Utilisation": "Greffage, taille précise"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/654987321.html",
+                description: "Lame au chrome comme les outils impériaux, utilisée dans les pépinières modernes pour des greffes précises. Garde son fil des années, même après des milliers de coupes.",
+                industryRef: "Approuvé par les pépinières chinoises pour la culture de plants de haute qualité, exportés dans le monde entier."
+            },
+            {
+                id: 7,
+                name: "Scie japonaise Ryoba Yě Gāng",
+                category: "bois",
+                categoryName: "Travail du Bois & Menuiserie",
+                icon: "🪚",
+                tags: ["scie", "japonaise", "ryoba", "double tranchant", "précision", "menuiserie", "ébénisterie"],
+                specs: {
+                    "Type": "Scie Ryoba",
+                    "Longueur de la lame": "240 mm",
+                    "Matériau de la lame": "Acier au carbone japonais",
+                    "Dents (côté coupe)": "14 TPI",
+                    "Dents (côté égoïne)": "8 TPI",
+                    "Poids": "350 g",
+                    "Matériau du manche": "Bois de magnolia",
+                    "Longueur totale": "500 mm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987321654.html",
+                description: "Inspirée des scies traditionnelles, mais avec des lames en acier chinois de haute qualité. Utilisée par les menuisiers pour des coupes d'une précision chirurgicale.",
+                industryRef: "Utilisée par les ateliers de menuiserie fine en Chine pour la fabrication de meubles haut de gamme exportés vers l'Europe."
+            },
+            {
+                id: 8,
+                name: "Rabot à bois Yě Gāng",
+                category: "bois",
+                categoryName: "Travail du Bois & Menuiserie",
+                icon: "🪓",
+                tags: ["rabot", "bois", "menuiserie", "fer trempé", "précision", "durable", "ébénisterie"],
+                specs: {
+                    "Poids": "620g",
+                    "Dimensions": "22 x 5 x 12 cm",
+                    "Matériaux": "Fonte d'acier, lame au chrome",
+                    "Type": "Rabot à main",
+                    "Largeur de lame": "50mm",
+                    "Réglage": "Micrométrique",
+                    "Utilisation": "Ébénisterie, menuiserie fine"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/147258369.html",
+                description: "Fer trempé selon les méthodes anciennes des ébénistes chinois. Ce rabot est utilisé aujourd'hui dans les ateliers de menuiserie fine pour obtenir des surfaces parfaitement lisses.",
+                industryRef: "Utilisé par les ébénistes chinois pour la création de meubles traditionnels et modernes, combinant savoir-faire ancestral et design contemporain."
+            },
+            {
+                id: 9,
+                name: "Pince à dénuder automatique Yě Gāng",
+                category: "electricien",
+                categoryName: "Électricien & Aérospatial",
+                icon: "⚡",
+                tags: ["pince", "dénuder", "automatique", "1000V", "COMAC", "aérospatial", "câblage"],
+                specs: {
+                    "Type": "Pince à dénuder automatique",
+                    "Plage de câbles": "0,2 - 6 mm² (AWG 24-10)",
+                    "Matériau": "Acier au carbone trempé",
+                    "Finition": "Nickelé",
+                    "Longueur": "180 mm",
+                    "Poids": "180 g",
+                    "Norme": "EN 60900, IEC 60900",
+                    "Isolation": "Double couche PVC"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/258369147.html",
+                description: "Utilisée dans les usines COMAC pour le câblage des avions C919. Coupe et dénude sans endommager l'âme du câble, avec une précision digne des instruments de mesure anciens.",
+                industryRef: "Utilisée par COMAC (Commercial Aircraft Corporation of China) - constructeur du C919, pour le câblage électrique des avions."
+            },
+            {
+                id: 10,
+                name: "Testeur de tension sans contact",
+                category: "electricien",
+                categoryName: "Électricien & Aérospatial",
+                icon: "🔌",
+                tags: ["testeur", "tension", "sans contact", "Longi Solar", "panneaux solaires", "photovoltaïque"],
+                specs: {
+                    "Type": "Testeur de tension numérique",
+                    "Plage AC": "12V - 1000V AC",
+                    "Plage DC": "48V - 1000V DC",
+                    "Détection sans contact": "Oui (12-1000V AC)",
+                    "Affichage": "Écran LCD rétroéclairé",
+                    "Alimentation": "2 piles AAA",
+                    "Poids": "120 g",
+                    "Norme": "EN 61010-1, CAT III 1000V"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/369147258.html",
+                description: "Indispensable pour les techniciens de Longi Solar, leader mondial des panneaux solaires. Détection instantanée de la tension, même dans les environnements les plus exigeants.",
+                industryRef: "Utilisé par Longi Solar - premier fabricant mondial de panneaux solaires, pour l'installation et la maintenance des fermes solaires."
+            }
+        ],
+        en: [
+            {
+                id: 1,
+                name: "Yě Gāng Reservoir Brush",
+                category: "peinture",
+                categoryName: "Painting & Calligraphy",
+                icon: "🖌️",
+                tags: ["brush", "calligraphy", "precision", "reservoir", "tradition", "craftsmanship"],
+                specs: {
+                    "Weight": "280g",
+                    "Dimensions": "25 x 3 x 3 cm",
+                    "Materials": "Stainless steel 304, high-density synthetic bristles",
+                    "Capacity": "50ml reservoir",
+                    "Use": "Oil painting, acrylic, calligraphy"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/123456789.html",
+                description: "Inspired by Tang Dynasty (618-907) calligraphy brushes, this modern brush combines millennia-old tradition with contemporary practicality. Used by Chinese artists for traditional calligraphy and fine painting.",
+                industryRef: "Used by traditional calligraphy workshops and art schools in China to preserve the ancestral art of brushwork."
+            },
+            {
+                id: 2,
+                name: "Professional Paint Roller",
+                category: "peinture",
+                categoryName: "Painting & Calligraphy",
+                icon: "🎨",
+                tags: ["roller", "painting", "ergonomic", "high resistance", "dense foam", "construction"],
+                specs: {
+                    "Weight": "320g",
+                    "Width": "250mm",
+                    "Diameter": "45mm",
+                    "Materials": "High-density foam, reinforced plastic handle",
+                    "Capacity": "0.5L of paint",
+                    "Handle length": "35cm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987654321.html",
+                description: "Used in Chinese automotive paint factories, this roller offers uniform and durable application, even for large projects. The high-density foam resists aggressive solvents.",
+                industryRef: "Approved by Chinese construction companies for large-scale projects, such as those by China State Construction Engineering Corporation."
+            },
+            {
+                id: 3,
+                name: "Chrome-Vanadium Combination Wrench Set",
+                category: "mecanique",
+                categoryName: "Mechanics & Shipbuilding",
+                icon: "🔧",
+                tags: ["wrenches", "chrome-vanadium", "hardened", "complete set", "CSSC", "shipbuilding"],
+                specs: {
+                    "Material": "Chrome-Vanadium steel",
+                    "Treatment": "Hardened and tempered",
+                    "Finish": "Bright nickel-plated",
+                    "Sizes included": "8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 mm",
+                    "Number of pieces": "11",
+                    "Total weight": "1.8 kg",
+                    "Standard": "DIN 3113"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/456789123.html",
+                description: "The same tools used in CSSC shipyards to build the world's largest container ships. Corrosion resistance guaranteed, like the ancient swords exposed to the elements for 2200 years.",
+                industryRef: "Used by CSSC (China State Shipbuilding Corporation) - global leader in shipbuilding, for assembling the largest commercial vessels."
+            },
+            {
+                id: 4,
+                name: "Yě Gāng Blacksmith Hammer",
+                category: "mecanique",
+                categoryName: "Mechanics & Shipbuilding",
+                icon: "🔨",
+                tags: ["hammer", "forge", "impact", "balanced", "forged steel", "tradition"],
+                specs: {
+                    "Weight": "1200g",
+                    "Dimensions": "32 x 12 x 3 cm",
+                    "Material": "Hand-forged steel",
+                    "Type": "Round and flat peen",
+                    "Handle": "Ash wood",
+                    "Standard": "ISO 286"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/789123456.html",
+                description: "Direct heritage from ancient blacksmith hammers that created legendary tools. Balanced for maximum impact with minimal effort.",
+                industryRef: "Inspired by ancestral techniques used to forge the most resistant tools in Chinese history."
+            },
+            {
+                id: 5,
+                name: "Yě Gāng Professional Pruning Shears",
+                category: "jardinage",
+                categoryName: "Gardening & Modern Agriculture",
+                icon: "✂️",
+                tags: ["pruner", "stainless steel", "self-cleaning", "Lovol", "precision", "agriculture"],
+                specs: {
+                    "Blade material": "Japanese SK-5 stainless steel",
+                    "Cut type": "Bypass",
+                    "Total length": "210 mm",
+                    "Blade length": "55 mm",
+                    "Weight": "220 g",
+                    "Handle material": "Forged aluminum + TPR",
+                    "Cutting capacity": "20 mm diameter"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/321654987.html",
+                description: "Self-cleaning blade inspired by traditional Chinese agricultural tools. Used by Lovol Heavy Industry farmers for maintaining their agricultural machinery. Clean and durable cut, even after years of intensive use.",
+                industryRef: "Used by Lovol Heavy Industry - Chinese leader in modern agriculture, exported to over 120 countries."
+            },
+            {
+                id: 6,
+                name: "Yě Gāng Grafting Knife",
+                category: "jardinage",
+                categoryName: "Gardening & Modern Agriculture",
+                icon: "🔪",
+                tags: ["grafting", "fine blade", "carbon steel", "precision", "agriculture", "nurseries"],
+                specs: {
+                    "Weight": "95g",
+                    "Dimensions": "15 x 2 x 1 cm",
+                    "Materials": "Carbon steel, rosewood handle",
+                    "Blade type": "Curved for grafting",
+                    "Treatment": "Hardened and hand-sharpened",
+                    "Use": "Grafting, precise cutting"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/654987321.html",
+                description: "Chrome blade like imperial tools, used in modern nurseries for precise grafting. Maintains its edge for years, even after thousands of cuts.",
+                industryRef: "Approved by Chinese nurseries for cultivating high-quality plants, exported worldwide."
+            },
+            {
+                id: 7,
+                name: "Yě Gāng Japanese Ryoba Saw",
+                category: "bois",
+                categoryName: "Woodworking & Carpentry",
+                icon: "🪚",
+                tags: ["saw", "Japanese", "ryoba", "double-edged", "precision", "carpentry", "joinery"],
+                specs: {
+                    "Type": "Ryoba saw",
+                    "Blade length": "240 mm",
+                    "Blade material": "Japanese carbon steel",
+                    "Teeth (cut side)": "14 TPI",
+                    "Teeth (rip side)": "8 TPI",
+                    "Weight": "350 g",
+                    "Handle material": "Magnolia wood",
+                    "Total length": "500 mm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987321654.html",
+                description: "Inspired by traditional saws, but with high-quality Chinese steel blades. Used by carpenters for surgical precision cuts.",
+                industryRef: "Used by fine carpentry workshops in China for manufacturing high-end furniture exported to Europe."
+            },
+            {
+                id: 8,
+                name: "Yě Gāng Wood Plane",
+                category: "bois",
+                categoryName: "Woodworking & Carpentry",
+                icon: "🪓",
+                tags: ["plane", "wood", "carpentry", "hardened iron", "precision", "durable", "joinery"],
+                specs: {
+                    "Weight": "620g",
+                    "Dimensions": "22 x 5 x 12 cm",
+                    "Materials": "Cast steel, chrome blade",
+                    "Type": "Hand plane",
+                    "Blade width": "50mm",
+                    "Adjustment": "Micrometric",
+                    "Use": "Joinery, fine carpentry"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/147258369.html",
+                description: "Blade hardened using ancient Chinese joiners' methods. This plane is used today in fine carpentry workshops to achieve perfectly smooth surfaces.",
+                industryRef: "Used by Chinese joiners for creating traditional and modern furniture, combining ancestral know-how with contemporary design."
+            },
+            {
+                id: 9,
+                name: "Yě Gāng Automatic Wire Stripper",
+                category: "electricien",
+                categoryName: "Electrical & Aerospace",
+                icon: "⚡",
+                tags: ["stripper", "automatic", "1000V", "COMAC", "aerospace", "wiring"],
+                specs: {
+                    "Type": "Automatic wire stripper",
+                    "Wire range": "0.2 - 6 mm² (AWG 24-10)",
+                    "Material": "Hardened carbon steel",
+                    "Finish": "Nickel-plated",
+                    "Length": "180 mm",
+                    "Weight": "180 g",
+                    "Standard": "EN 60900, IEC 60900",
+                    "Insulation": "Double layer PVC"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/258369147.html",
+                description: "Used in COMAC factories for wiring C919 aircraft. Cuts and strips without damaging the wire core, with precision worthy of ancient measuring instruments.",
+                industryRef: "Used by COMAC (Commercial Aircraft Corporation of China) - manufacturer of the C919, for electrical wiring of aircraft."
+            },
+            {
+                id: 10,
+                name: "Non-Contact Voltage Tester",
+                category: "electricien",
+                categoryName: "Electrical & Aerospace",
+                icon: "🔌",
+                tags: ["tester", "voltage", "non-contact", "Longi Solar", "solar panels", "photovoltaic"],
+                specs: {
+                    "Type": "Digital voltage tester",
+                    "AC range": "12V - 1000V AC",
+                    "DC range": "48V - 1000V DC",
+                    "Non-contact detection": "Yes (12-1000V AC)",
+                    "Display": "Backlit LCD screen",
+                    "Power": "2 AAA batteries",
+                    "Weight": "120 g",
+                    "Standard": "EN 61010-1, CAT III 1000V"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/369147258.html",
+                description: "Essential for Longi Solar technicians, global leader in solar panels. Instant voltage detection, even in the most demanding environments.",
+                industryRef: "Used by Longi Solar - world's leading solar panel manufacturer, for installation and maintenance of solar farms."
+            }
+        ],
+        zh: [
+            {
+                id: 1,
+                name: "冶刚储液画笔",
+                category: "peinture",
+                categoryName: "绘画与书法",
+                icon: "🖌️",
+                tags: ["画笔", "书法", "精密", "储液", "传统", "工艺"],
+                specs: {
+                    "重量": "280g",
+                    "尺寸": "25 x 3 x 3 cm",
+                    "材质": "304不锈钢，高密度合成毛",
+                    "容量": "50ml储液",
+                    "用途": "油画，丙烯，书法"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/123456789.html",
+                description: "灵感来自唐朝（618-907年）的书法画笔，这款现代画笔将数千年的传统与当代实用性完美结合。被中国艺术家用于传统书法和精细绘画。",
+                industryRef: "被中国传统书法工作室和艺术学校使用，以传承祖先的画笔艺术。"
+            },
+            {
+                id: 2,
+                name: "专业油漆滚筒",
+                category: "peinture",
+                categoryName: "绘画与书法",
+                icon: "🎨",
+                tags: ["滚筒", "油漆", "人体工程", "高耐用", "高密度海绵", "建筑"],
+                specs: {
+                    "重量": "320g",
+                    "宽度": "250mm",
+                    "直径": "45mm",
+                    "材质": "高密度海绵，加强塑料手柄",
+                    "容量": "0.5L油漆",
+                    "手柄长度": "35cm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987654321.html",
+                description: "在中国汽车油漆工厂使用，这款滚筒提供均匀耐用的涂层，即使是大型项目。高密度海绵能抵抗强溶剂。",
+                industryRef: "获中国建筑公司批准，用于大型项目，如中国建筑工程总公司的项目。"
+            },
+            {
+                id: 3,
+                name: "铬钒合金扳手套装",
+                category: "mecanique",
+                categoryName: "机械与造船",
+                icon: "🔧",
+                tags: ["扳手", "铬钒合金", "淬火", "完整套装", "CSSC", "造船"],
+                specs: {
+                    "材质": "铬钒合金钢",
+                    "处理": "淬火回火",
+                    "表面处理": "亮镍镀层",
+                    "包含尺寸": "8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 mm",
+                    "零件数量": "11",
+                    "总重量": "1.8 kg",
+                    "标准": "DIN 3113"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/456789123.html",
+                description: "与CSSC造船厂使用的相同工具，用于建造世界上最大的集装箱船。防腐蚀性能有保障，如同2200年前暴露在风雨中的古代利剑。",
+                industryRef: "被中国船舶集团（CSSC）使用 - 全球造船业领导者，用于组装最大的商用船只。"
+            },
+            {
+                id: 4,
+                name: "冶刚铁匠锤",
+                category: "mecanique",
+                categoryName: "机械与造船",
+                icon: "🔨",
+                tags: ["锤子", "锻造", "冲击", "平衡", "锻造钢", "传统"],
+                specs: {
+                    "重量": "1200g",
+                    "尺寸": "32 x 12 x 3 cm",
+                    "材质": "手工锻造钢",
+                    "类型": "圆平锤",
+                    "手柄": "白蜡木",
+                    "标准": "ISO 286"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/789123456.html",
+                description: "直接传承自古代铁匠锤，用于打造传奇工具。平衡设计，最大冲击力，最小努力。",
+                industryRef: "灵感来自用于锻造中国历史上最耐用工具的祖先技术。"
+            },
+            {
+                id: 5,
+                name: "冶刚专业修枝剪",
+                category: "jardinage",
+                categoryName: "园艺与现代农业",
+                icon: "✂️",
+                tags: ["修枝剪", "不锈钢", "自清洁", "洛维尔", "精密", "农业"],
+                specs: {
+                    "刀片材质": "日本SK-5不锈钢",
+                    "切割类型": "旁切式",
+                    "总长度": "210 mm",
+                    "刀片长度": "55 mm",
+                    "重量": "220 g",
+                    "手柄材质": "锻造铝 + TPR",
+                    "切割能力": "直径20mm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/321654987.html",
+                description: "自清洁刀片灵感来自中国传统农业工具。被洛维尔重工的农民用于维护农业机械。干净耐用的切割，即使在多年的高强度使用后。",
+                industryRef: "被洛维尔重工使用 - 中国现代农业的领导者，出口到120多个国家。"
+            },
+            {
+                id: 6,
+                name: "冶刚嫁接刀",
+                category: "jardinage",
+                categoryName: "园艺与现代农业",
+                icon: "🔪",
+                tags: ["嫁接刀", "细刀片", "碳钢", "精密", "农业", "苗圃"],
+                specs: {
+                    "重量": "95g",
+                    "尺寸": "15 x 2 x 1 cm",
+                    "材质": "碳钢，玫瑰木手柄",
+                    "刀片类型": "弯曲嫁接刀",
+                    "处理": "淬火手工磨削",
+                    "用途": "嫁接，精密切割"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/654987321.html",
+                description: "铬刀片如帝王工具，用于现代苗圃进行精密嫁接。多年后仍保持锋利，即使经过数千次切割。",
+                industryRef: "获中国苗圃批准，用于种植高质量植物，出口到全世界。"
+            },
+            {
+                id: 7,
+                name: "冶刚日本锯拉锯",
+                category: "bois",
+                categoryName: "木工与家具",
+                icon: "🪚",
+                tags: ["锯子", "日本", "拉锯", "双刃", "精密", "木工", "细木工"],
+                specs: {
+                    "类型": "拉锯",
+                    "锯片长度": "240 mm",
+                    "锯片材质": "日本碳钢",
+                    "齿距（切割侧）": "14 TPI",
+                    "齿距（顺纹侧）": "8 TPI",
+                    "重量": "350 g",
+                    "手柄材质": "木兰木",
+                    "总长度": "500 mm"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/987321654.html",
+                description: "灵感来自传统锯子，但采用高质量中国钢锯片。被木工用于外科手术般精确的切割。",
+                industryRef: "被中国精细木工工作室使用，用于制造出口到欧洲的高端家具。"
+            },
+            {
+                id: 8,
+                name: "冶刚木工刨",
+                category: "bois",
+                categoryName: "木工与家具",
+                icon: "🪓",
+                tags: ["刨子", "木工", "木工活", "硬化铁", "精密", "耐用", "细木工"],
+                specs: {
+                    "重量": "620g",
+                    "尺寸": "22 x 5 x 12 cm",
+                    "材质": "铸钢，铬刀片",
+                    "类型": "手刨",
+                    "刀片宽度": "50mm",
+                    "调节": "千分尺",
+                    "用途": "细木工，精密木工"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/147258369.html",
+                description: "使用中国古代细木工的方法硬化刀片。这把刨子如今被用于精细木工工作室，以获得完美光滑的表面。",
+                industryRef: "被中国细木工使用，用于制作传统和现代家具，结合祖先的传统工艺与当代设计。"
+            },
+            {
+                id: 9,
+                name: "冶刚自动剥线钳",
+                category: "electricien",
+                categoryName: "电工与航空",
+                icon: "⚡",
+                tags: ["剥线钳", "自动", "1000V", "商飞", "航空", "布线"],
+                specs: {
+                    "类型": "自动剥线钳",
+                    "电缆范围": "0.2 - 6 mm² (AWG 24-10)",
+                    "材质": "硬化碳钢",
+                    "表面处理": "镍镀",
+                    "长度": "180 mm",
+                    "重量": "180 g",
+                    "标准": "EN 60900, IEC 60900",
+                    "绝缘": "双层PVC"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/258369147.html",
+                description: "用于商飞工厂的C919飞机布线。切割和剥线时不会损坏电缆芯，精度堪比古代测量仪器。",
+                industryRef: "被中国商用飞机有限责任公司（COMAC）使用 - C919飞机制造商，用于飞机电气布线。"
+            },
+            {
+                id: 10,
+                name: "非接触式电压测试笔",
+                category: "electricien",
+                categoryName: "电工与航空",
+                icon: "🔌",
+                tags: ["测试笔", "电压", "非接触", "隆基绿能", "太阳能电池板", "光伏"],
+                specs: {
+                    "类型": "数字电压测试笔",
+                    "交流范围": "12V - 1000V AC",
+                    "直流范围": "48V - 1000V DC",
+                    "非接触检测": "是 (12-1000V AC)",
+                    "显示": "背光LCD屏幕",
+                    "电源": "2节AAA电池",
+                    "重量": "120 g",
+                    "标准": "EN 61010-1, CAT III 1000V"
+                },
+                aliexpress: "https://fr.aliexpress.com/item/369147258.html",
+                description: "隆基绿能技术员的必备工具，全球太阳能电池板领导者。即使在最苛刻的环境中也能瞬间检测电压。",
+                industryRef: "被隆基绿能使用 - 全球领先的太阳能电池板制造商，用于太阳能发电站的安装和维护。"
+            }
+        ]
+    };
+
+    // Entreprises chinoises de référence
+    const industryReferences = {
+        fr: {
+            peinture: {
+                title: "Peinture & Calligraphie",
+                description: "Nos outils de peinture et calligraphie sont utilisés par les ateliers d'art traditionnels chinois et les entreprises de construction modernes.",
+                companies: ["China Academy of Art", "China State Construction", "Traditional Calligraphy Workshops"]
+            },
+            mecanique: {
+                title: "Mécanique & Construction Navale",
+                description: "Nos outils mécaniques équipent les chantiers navals et les industries lourdes chinoises, héritiers des techniques de forge ancestrales.",
+                companies: ["CSSC", "China Shipbuilding Industry", "CIMC"]
+            },
+            jardinage: {
+                title: "Jardinage & Agriculture Moderne",
+                description: "Nos outils de jardinage sont utilisés par les leaders de l'agriculture moderne en Chine, combinant tradition et technologie.",
+                companies: ["Lovol Heavy Industry", "Foton Lovol", "YTO Group"]
+            },
+            bois: {
+                title: "Travail du Bois & Menuiserie",
+                description: "Nos outils pour le travail du bois sont utilisés par les ébénistes et menuisiers chinois pour créer des meubles de qualité exportés dans le monde entier.",
+                companies: ["China National Furniture Association", "Markor Furniture", "Qumei Furniture"]
+            },
+            electricien: {
+                title: "Électricien & Aérospatial",
+                description: "Nos outils électriques équipent les industries de pointe chinoises, de l'aérospatial aux énergies renouvelables.",
+                companies: ["COMAC", "CASC", "Longi Solar", "Jinko Solar", "Goldwind"]
+            }
+        },
+        en: {
+            peinture: {
+                title: "Painting & Calligraphy",
+                description: "Our painting and calligraphy tools are used by traditional Chinese art workshops and modern construction companies.",
+                companies: ["China Academy of Art", "China State Construction", "Traditional Calligraphy Workshops"]
+            },
+            mecanique: {
+                title: "Mechanics & Shipbuilding",
+                description: "Our mechanical tools equip Chinese shipyards and heavy industries, heirs to ancient forging techniques.",
+                companies: ["CSSC", "China Shipbuilding Industry", "CIMC"]
+            },
+            jardinage: {
+                title: "Gardening & Modern Agriculture",
+                description: "Our gardening tools are used by leaders in modern Chinese agriculture, combining tradition and technology.",
+                companies: ["Lovol Heavy Industry", "Foton Lovol", "YTO Group"]
+            },
+            bois: {
+                title: "Woodworking & Carpentry",
+                description: "Our woodworking tools are used by Chinese carpenters and joiners to create quality furniture exported worldwide.",
+                companies: ["China National Furniture Association", "Markor Furniture", "Qumei Furniture"]
+            },
+            electricien: {
+                title: "Electrical & Aerospace",
+                description: "Our electrical tools equip China's cutting-edge industries, from aerospace to renewable energy.",
+                companies: ["COMAC", "CASC", "Longi Solar", "Jinko Solar", "Goldwind"]
+            }
+        },
+        zh: {
+            peinture: {
+                title: "绘画与书法",
+                description: "我们的绘画和书法工具被中国传统艺术工作室和现代建筑公司使用。",
+                companies: ["中国美术学院", "中国建筑", "传统书法工作室"]
+            },
+            mecanique: {
+                title: "机械与造船",
+                description: "我们的机械工具装备中国造船厂和重工业，传承古代锻造技术。",
+                companies: ["中国船舶集团", "中国造船工业", "中集集团"]
+            },
+            jardinage: {
+                title: "园艺与现代农业",
+                description: "我们的园艺工具被中国现代农业的领军企业使用，结合传统与技术。",
+                companies: ["洛维尔重工", "福田洛维尔", "山东渝通"]
+            },
+            bois: {
+                title: "木工与家具",
+                description: "我们的木工工具被中国木匠和细木工使用，制作出口全球的优质家具。",
+                companies: ["中国家具协会", "美克家居", "曲美家居"]
+            },
+            electricien: {
+                title: "电工与航空",
+                description: "我们的电工工具装备中国前沿的行业，从航空航天到可再生能源。",
+                companies: ["中国商飞", "中国航空", "隆基绿能", "晶科能源", "金风科技"]
+            }
+        }
+    };
+
+    let currentLanguage = 'fr';
+    let currentCategory = "all";
+    let currentSearch = "";
+
+    // Toggle mobile menu
+    function toggleMobileMenu() {
+        const overlay = document.getElementById('mobileNavOverlay');
+        overlay.classList.toggle('active');
+        if (overlay.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const overlay = document.getElementById('mobileNavOverlay');
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        if (!overlay.contains(event.target) && !menuBtn.contains(event.target)) {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    // Set language
+    function setLanguage(lang) {
+        currentLanguage = lang;
+        
+        // Update language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.dataset.lang === lang) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Update mobile navigation links
+        document.getElementById('mobileNavHome').textContent = translations[lang].mobileNavHome;
+        document.getElementById('mobileNavPeinture').textContent = translations[lang].mobileNavPeinture;
+        document.getElementById('mobileNavMecanique').textContent = translations[lang].mobileNavMecanique;
+        document.getElementById('mobileNavJardinage').textContent = translations[lang].mobileNavJardinage;
+        document.getElementById('mobileNavBois').textContent = translations[lang].mobileNavBois;
+        document.getElementById('mobileNavElectricien').textContent = translations[lang].mobileNavElectricien;
+        document.getElementById('mobileNavAbout').textContent = translations[lang].mobileNavAbout;
+        
+        // Update all text elements
+        updateText();
+        
+        // Re-render products with current language
+        renderProducts();
+    }
+
+    // Update all text elements based on current language
+    function updateText() {
+        const t = translations[currentLanguage];
+        
+        // Header
+        document.getElementById('homeBtnText').textContent = t.homeBtnText;
+        document.getElementById('tagline').textContent = t.tagline;
+        document.getElementById('navText').textContent = t.navText;
+        
+        // Search
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('searchBtn').innerHTML = t.searchBtn;
+        
+        // Categories
+        document.getElementById('catAll').textContent = t.catAll;
+        document.getElementById('catPeinture').textContent = t.catPeinture;
+        document.getElementById('catMecanique').textContent = t.catMecanique;
+        document.getElementById('catJardinage').textContent = t.catJardinage;
+        document.getElementById('catBois').textContent = t.catBois;
+        document.getElementById('catElectricien').textContent = t.catElectricien;
+        
+        // Hero
+        document.getElementById('slogan').textContent = t.slogan;
+        document.getElementById('heroText1').innerHTML = t.heroText1;
+        document.getElementById('heroText2').innerHTML = t.heroText2;
+        
+        // Sections
+        document.getElementById('ourToolsTitle').textContent = t.ourToolsTitle;
+        document.getElementById('ourToolsSubtitle').textContent = t.ourToolsSubtitle;
+        document.getElementById('industryTitle').textContent = t.industryTitle;
+        document.getElementById('industrySubtitle').textContent = t.industrySubtitle;
+        
+        // Industry cards
+        document.getElementById('aerospaceTitle').textContent = t.aerospaceTitle;
+        document.getElementById('aerospaceText').textContent = t.aerospaceText;
+        document.getElementById('solarTitle').textContent = t.solarTitle;
+        document.getElementById('solarText').textContent = t.solarText;
+        document.getElementById('navalTitle').textContent = t.navalTitle;
+        document.getElementById('navalText').textContent = t.navalText;
+        document.getElementById('infraTitle').textContent = t.infraTitle;
+        document.getElementById('infraText').textContent = t.infraText;
+        document.getElementById('autoTitle').textContent = t.autoTitle;
+        document.getElementById('autoText').textContent = t.autoText;
+        document.getElementById('agriTitle').textContent = t.agriTitle;
+        document.getElementById('agriText').textContent = t.agriText;
+        
+        // About
+        document.getElementById('historyTitle').textContent = t.historyTitle;
+        document.getElementById('historyText1').innerHTML = t.historyText1;
+        document.getElementById('historyText2').innerHTML = t.historyText2;
+        document.getElementById('historyText3').innerHTML = t.historyText3;
+        
+        // Footer
+        document.getElementById('footerTagline').textContent = t.tagline;
+        document.getElementById('footerContact').innerHTML = t.footerContact;
+        document.getElementById('footerHashtag').textContent = t.footerHashtag;
+    }
+
+    function getCurrentProducts() {
+        return products[currentLanguage];
+    }
+
+    function getCurrentIndustryReferences() {
+        return industryReferences[currentLanguage];
+    }
+
+    function renderProducts() {
+        const prods = getCurrentProducts();
+        let filtered = prods;
+        if (currentCategory !== "all") {
+            filtered = filtered.filter(p => p.category === currentCategory);
+        }
+        if (currentSearch) {
+            filtered = filtered.filter(p => 
+                p.name.toLowerCase().includes(currentSearch) || 
+                p.categoryName.toLowerCase().includes(currentSearch) ||
+                p.tags.some(tag => tag.toLowerCase().includes(currentSearch)) ||
+                p.description.toLowerCase().includes(currentSearch)
+            );
+        }
+        const container = document.getElementById("productsContainer");
+        if (!container) return;
+        container.innerHTML = filtered.map(p => `
+            <div class="product-card" onclick="showProductPage(${p.id})">
+                <div class="product-icon">${p.icon}</div>
+                <h3>${p.name}</h3>
+                <div class="product-category">${p.categoryName}</div>
+                <div class="product-tags">${p.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}</div>
+                <span class="view-btn">${translations[currentLanguage].viewDetails}</span>
+            </div>
+        `).join('');
+    }
+
+    function filterByCategory(cat) {
+        currentCategory = cat;
+        currentSearch = "";
+        document.getElementById("searchInput").value = "";
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.dataset.cat === cat) btn.classList.add('active');
+        });
+        renderProducts();
+        if (window.innerWidth <= 768) {
+            document.getElementById('productsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function searchProducts() {
+        currentSearch = document.getElementById("searchInput").value.toLowerCase();
+        renderProducts();
+    }
+
+    function showHomePage() {
+        document.getElementById("homePage").classList.remove("hidden");
+        document.getElementById("productPages").innerHTML = "";
+        document.getElementById("categoryPages").innerHTML = "";
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAboutPage() {
+        showHomePage();
+        document.querySelector('.about-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showProductPage(productId) {
+        const prods = getCurrentProducts();
+        const product = prods.find(p => p.id === productId);
+        if (!product) return;
+        
+        const t = translations[currentLanguage];
+        
+        document.getElementById("homePage").classList.add("hidden");
+        document.getElementById("categoryPages").innerHTML = "";
+        document.getElementById("productPages").innerHTML = `
+            <div class="container product-page active">
+                <a class="back-link" onclick="showHomePage()">${t.backLink}</a>
+                <div class="product-detail">
+                    <div>
+                        <div style="font-size: 60px; margin-bottom: 16px; text-align: center;">${product.icon}</div>
+                        <h1 style="font-size: 24px; margin-bottom: 12px; text-align: center;">${product.name}</h1>
+                        <div class="product-category" style="font-size: 14px; text-align: center;">${product.categoryName}</div>
+                        <div class="product-tags" style="margin: 12px 0; justify-content: center;">
+                            ${product.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                        <p style="margin: 16px 0; line-height: 1.6; font-size: 14px;">${product.description}</p>
+                        <div style="background-color: #1A1A1A; padding: 12px; border-radius: 6px; border: 1px solid #333; margin-top: 16px;">
+                            <p style="color: #8B3A3A; font-weight: bold; margin-bottom: 6px; font-size: 14px;">${t.usedBy}</p>
+                            <p style="color: #AAA; font-size: 13px;">${product.industryRef}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #8B3A3A; margin-bottom: 16px; font-size: 18px;">${t.specsTitle}</h3>
+                        <ul class="product-specs">
+                            ${Object.entries(product.specs).map(([key, value]) => 
+                                `<li><strong>${key} :</strong> ${value}</li>`
+                            ).join('')}
+                        </ul>
+                        <a href="${product.aliexpress}" target="_blank" class="aliexpress-btn">${t.buyBtn}</a>
+                        <p style="margin-top: 16px; font-size: 11px; color: #888; text-align: center;">Édition limitée • Inspiré de l'héritage chinois • Garantie à vie</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showCategoryPage(category) {
+        const categoryData = getCurrentIndustryReferences()[category];
+        if (!categoryData) return;
+
+        const prods = getCurrentProducts();
+        const categoryProducts = prods.filter(p => p.category === category);
+
+        const t = translations[currentLanguage];
+
+        document.getElementById("homePage").classList.add("hidden");
+        document.getElementById("productPages").innerHTML = "";
+        
+        const productsHtml = categoryProducts.map(p => `
+            <div class="product-card" onclick="showProductPage(${p.id})">
+                <div class="product-icon">${p.icon}</div>
+                <h3>${p.name}</h3>
+                <div class="product-category">${p.categoryName}</div>
+                <div class="product-tags">${p.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}</div>
+                <span class="view-btn">${t.viewDetails}</span>
+            </div>
+        `).join('');
+
+        document.getElementById("categoryPages").innerHTML = `
+            <div class="container category-page active">
+                <a class="back-link" onclick="showHomePage()">${t.backLink}</a>
+                
+                <div class="category-hero">
+                    <h2>${categoryData.title}</h2>
+                    <p>${categoryData.description}</p>
+                </div>
+                
+                <div class="used-by">
+                    <h3>${t.footerUsedBy}</h3>
+                    <p>${t.footerUsedByDesc}</p>
+                    <div class="company-logos">
+                        ${categoryData.companies.map(company => `<div class="company-logo">${company}</div>`).join('')}
+                    </div>
+                </div>
+                
+                <h2 class="section-title">${t.ourToolsTitle} ${categoryData.title}</h2>
+                <div class="category-products">
+                    ${productsHtml}
+                </div>
+            </div>
+        `;
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialization
+    updateText();
+    renderProducts();
+</script>
+
+</body>
+</html>
